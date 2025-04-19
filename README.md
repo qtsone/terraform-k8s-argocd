@@ -96,53 +96,50 @@ module "argocd" {
 }
 ```
 <!-- BEGIN_TF_DOCS -->
+[![semantic-release-badge]][semantic-release]
+
+## Usage
+
+Basic usage of this module:
+
+---
+## Requirements
+
+| Name | Version |
+|------|---------|
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3 |
+| <a name="requirement_kubectl"></a> [kubectl](#requirement\_kubectl) | ~> 1.19 |
+| <a name="requirement_kustomization"></a> [kustomization](#requirement\_kustomization) | ~> 0.9 |
+## Resources
+
+| Name | Type |
+|------|------|
+| [kubectl_manifest.application](https://registry.terraform.io/providers/gavinbunney/kubectl/latest/docs/resources/manifest) | resource |
+| [kubectl_manifest.configmap](https://registry.terraform.io/providers/gavinbunney/kubectl/latest/docs/resources/manifest) | resource |
+| [kubectl_manifest.init_p0](https://registry.terraform.io/providers/gavinbunney/kubectl/latest/docs/resources/manifest) | resource |
+| [kubectl_manifest.init_p1](https://registry.terraform.io/providers/gavinbunney/kubectl/latest/docs/resources/manifest) | resource |
+| [kubectl_manifest.init_p2](https://registry.terraform.io/providers/gavinbunney/kubectl/latest/docs/resources/manifest) | resource |
+| [kubectl_manifest.project](https://registry.terraform.io/providers/gavinbunney/kubectl/latest/docs/resources/manifest) | resource |
+| [kubectl_manifest.secrets](https://registry.terraform.io/providers/gavinbunney/kubectl/latest/docs/resources/manifest) | resource |
+| [kustomization_overlay.init](https://registry.terraform.io/providers/kbst/kustomization/latest/docs/data-sources/overlay) | data source |
 ## Inputs
 
-| Name | Description | Type | Required |
-|------|-------------|------|----------|
-| config | Module configuration | object | yes |
-| config.argocd_base_url | ArgoCD kustomize base URL | string | yes |
-| config.organisation | Organisation details | object | yes |
-| config.organisation.name | Organisation name | string | yes |
-| config.organisation.repo_url | Git repository URL | string | yes |
-| config.organisation.repo_path | Git repository path | string | no (default: "./") |
-| config.organisation.branch | Git repository branch | string | yes |
-| config.organisation.environment | Git repository environment | string | yes |
-| config.configmaps | List of ConfigMaps to create | list(object) | yes |
-| config.secrets | List of Secrets to create | list(object) | yes |
-| module_depends_on | Enable dependencies | any | no |
-
-### ConfigMap Object
-
-```hcl
-{
-  name        = string
-  namespace   = string
-  labels      = map(string)  # Optional
-  annotations = map(string)  # Optional
-  data        = map(string)  # Optional
-}
-```
-
-### Secret Object
-
-```hcl
-{
-  name        = string
-  namespace   = string
-  labels      = map(string)  # Optional
-  annotations = map(string)  # Optional
-  data        = map(string)  # Optional
-  stringData  = map(string)  # Optional
-}
-```
-
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|:--------:|
+| <a name="input_config"></a> [config](#input\_config) | (Required) Module configuration | <pre>object({<br/>    # (Required) ArgoCD kustomize base URL<br/>    argocd_base_url = string<br/>    # (Required) Organisation name<br/>    organisation = object({<br/>      # (Required) Organisation name<br/>      name = string<br/>      # (Required) Git repository URL<br/>      repo_url = string<br/>      # (Required) Git repository path<br/>      repo_path = optional(string, "./")<br/>      # (Required) Git repository branch<br/>      branch = string<br/>      # (Required) Git repository environment<br/>      environment = string<br/>    })<br/><br/>    #? (Required) ConfigMaps<br/>    configmaps = list(object({<br/>      name        = string<br/>      namespace   = string<br/>      labels      = optional(map(string), {})<br/>      annotations = optional(map(string), {})<br/>      data        = optional(map(string), {})<br/>    }))<br/><br/>    #? (Required) Secrets<br/>    secrets = list(object({<br/>      name        = string<br/>      namespace   = string<br/>      labels      = optional(map(string), {})<br/>      annotations = optional(map(string), {})<br/>      data        = optional(map(string), {})<br/>      stringData  = optional(map(string), {})<br/>    }))<br/>  })</pre> | n/a | yes |
+| <a name="input_module_depends_on"></a> [module\_depends\_on](#input\_module\_depends\_on) | Enable dependencies | `any` | `[]` | no |
 ## Outputs
 
 | Name | Description |
 |------|-------------|
-| configmaps | Map of ConfigMaps created by the module |
-| secrets | Map of Secrets created by the module |
+| <a name="output_configmaps"></a> [configmaps](#output\_configmaps) | n/a |
+| <a name="output_secrets"></a> [secrets](#output\_secrets) | n/a |
+---
+[semantic-release-badge]: https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg
+[conventional-commits]: https://www.conventionalcommits.org/
+[semantic-release]: https://semantic-release.gitbook.io
+[semantic-release-badge]: https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg
+[vscode-conventional-commits]: https://marketplace.visualstudio.com/items?itemName=vivaxy.vscode-conventional-commits
 <!-- END_TF_DOCS -->
 
 ## License
