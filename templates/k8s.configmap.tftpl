@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ${configmap.name}
+  namespace: ${configmap.namespace}
+  %{~ if length(configmap.labels) > 0 ~}
+  ${indent(2, yamlencode({
+    labels = {
+      for key, value in configmap.labels:
+        key => value
+      }
+    }
+  ))}
+  %{~ endif ~}
+  %{~ if length(configmap.annotations) > 0 ~}
+  ${indent(2, yamlencode({
+    annotations = {
+      for key, value in configmap.annotations:
+        key => value
+      }
+    }
+  ))}
+  %{~ endif ~}
+${yamlencode({
+  data = {
+    for key, value in configmap.data:
+      key => value
+    }
+  }
+)}
